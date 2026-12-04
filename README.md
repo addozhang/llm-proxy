@@ -10,32 +10,38 @@ from `litellm_config.yaml` to keep the model list current. Re-add any of them
 by copying a block from git history if you need to pin an older version.
 
 ### Anthropic
-- **Claude Opus 5** (`claude-opus-5`)
-- **Claude Sonnet 5** (`claude-sonnet-5`)
-- **Claude Haiku 4.5** (`claude-haiku-4.5`)
-- **Claude Fable 5** (`claude-fable-5`)
+- **Claude Opus 5.5** (`claude-opus-5.5`)
+- **Claude Sonnet 5.5** (`claude-sonnet-5.5`)
+- **Claude Haiku 5.5** (`claude-haiku-5.5`)
+- **Claude Fable 5.2** (`claude-fable-5.2`)
 
 ### OpenAI
-- **GPT-5.6 Luna** (`gpt-5.6-luna`) — Responses API only
-- **GPT-5.6 Sol** (`gpt-5.6-sol`) — Responses API only
-- **GPT-5.6 Terra** (`gpt-5.6-terra`) — Responses API only
+- **GPT-6.2 Astra** (`gpt-6.2-astra`) — Responses API only
+- **GPT-6.2 Sol** (`gpt-6.2-sol`) — Responses API only
+- **GPT-6.1 Terra** (`gpt-6.1-terra`) — Responses API only
+- **GPT-6 Luna** (`gpt-6-luna`) — Responses API only
 
 ### Google
-- **Gemini 3.7 Flash** (`gemini-3.7-flash`)
+- **Gemini 4 Hydrogen** (`gemini-4-hydrogen`)
+- **Gemini 4 Argon** (`gemini-4-argon`)
+- **Gemini 4 Carbon** (`gemini-4-carbon`)
+- **Gemini 4 Neon** (`gemini-4-neon`)
+- **Gemini 3.8 Flash** (`gemini-3.8-flash`)
 
 ### xAI
-- **Grok 4.6** (`grok-4.6`) — Responses API only
+- **Grok 4.7** (`grok-4.7`) — Responses API only
 
 ### Moonshot AI
 - **Kimi K3** (`kimi-k3`)
 
 ### Microsoft
-- **MAI Code 1.1 Flash** (`mai-code-1.1-flash`) — Responses API only
+- **MAI Code 2** (`mai-code-2`) — Responses API
+- **MAI Code 2 Flash** (`mai-code-2-flash`) — Responses API
 
 ### Azure OpenAI (via Entra ID)
 - Disabled by default — uncomment the `azure-gpt-5-mini` block in `litellm_config.yaml` to enable.
 
-> **Note**: GitHub Copilot models use a Copilot for Business account. The `gpt-5.6` trio, `grok-4.6`, and `mai-code-1.1-flash` are only exposed by Copilot via the `/v1/responses` endpoint (not `/v1/chat/completions`); LiteLLM routes them correctly when `model_info.mode: responses` is set. Reasoning-capable models (`claude-opus-5`, `gemini-3.7-flash`, the `gpt-5.6` trio) spend part of their `max_tokens`/`max_output_tokens` budget on internal thinking before the visible answer — set that budget generously (a few hundred tokens minimum) or you'll get an empty response. Azure OpenAI models require separate Azure credentials (see below).
+> **Note**: GitHub Copilot models use a Copilot for Business account. The `gpt-6.x` models and `grok-4.7` are only exposed by Copilot via the `/v1/responses` endpoint (not `/v1/chat/completions`), and `mai-code-2` / `mai-code-2-flash` are also routed via `/v1/responses`; LiteLLM handles this when `model_info.mode: responses` is set. Reasoning-capable models (`claude-*-5.5`, `claude-fable-5.2`, `gemini-4-*`, `gemini-3.8-flash`, `gpt-6.x`) spend part of their `max_tokens`/`max_output_tokens` budget on internal thinking before the visible answer — set that budget generously (a few hundred tokens minimum) or you'll get an empty response. Azure OpenAI models require separate Azure credentials (see below).
 
 ## Prerequisites
 
@@ -97,7 +103,7 @@ curl http://localhost:4000/v1/chat/completions \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer sk-1234" \
   -d '{
-    "model": "claude-sonnet-5",
+    "model": "claude-sonnet-5.5",
     "messages": [{"role": "user", "content": "Hello!"}],
     "max_tokens": 300
   }'
@@ -111,7 +117,7 @@ from openai import OpenAI
 client = OpenAI(api_key="sk-1234", base_url="http://localhost:4000/v1")
 
 response = client.chat.completions.create(
-    model="claude-sonnet-5",
+    model="claude-sonnet-5.5",
     messages=[{"role": "user", "content": "Hello!"}],
     max_tokens=300
 )
@@ -136,17 +142,23 @@ OpenCode treats this proxy as a custom OpenAI-compatible provider. Add the block
         "apiKey": "sk-1234"
       },
       "models": {
-        "claude-opus-5":        { "name": "Claude Opus 5" },
-        "claude-sonnet-5":      { "name": "Claude Sonnet 5" },
-        "claude-haiku-4.5":     { "name": "Claude Haiku 4.5" },
-        "claude-fable-5":       { "name": "Claude Fable 5" },
-        "gpt-5.6-luna":         { "name": "GPT-5.6 Luna" },
-        "gpt-5.6-sol":          { "name": "GPT-5.6 Sol" },
-        "gpt-5.6-terra":        { "name": "GPT-5.6 Terra" },
-        "gemini-3.7-flash":     { "name": "Gemini 3.7 Flash" },
-        "grok-4.6":             { "name": "Grok 4.6" },
+        "claude-opus-5.5":      { "name": "Claude Opus 5.5" },
+        "claude-sonnet-5.5":    { "name": "Claude Sonnet 5.5" },
+        "claude-haiku-5.5":     { "name": "Claude Haiku 5.5" },
+        "claude-fable-5.2":     { "name": "Claude Fable 5.2" },
+        "gpt-6.2-astra":        { "name": "GPT-6.2 Astra" },
+        "gpt-6.2-sol":          { "name": "GPT-6.2 Sol" },
+        "gpt-6.1-terra":        { "name": "GPT-6.1 Terra" },
+        "gpt-6-luna":           { "name": "GPT-6 Luna" },
+        "gemini-4-hydrogen":    { "name": "Gemini 4 Hydrogen" },
+        "gemini-4-argon":       { "name": "Gemini 4 Argon" },
+        "gemini-4-carbon":      { "name": "Gemini 4 Carbon" },
+        "gemini-4-neon":        { "name": "Gemini 4 Neon" },
+        "gemini-3.8-flash":     { "name": "Gemini 3.8 Flash" },
+        "grok-4.7":             { "name": "Grok 4.7" },
         "kimi-k3":              { "name": "Kimi K3" },
-        "mai-code-1.1-flash":   { "name": "MAI Code 1.1 Flash" }
+        "mai-code-2":           { "name": "MAI Code 2" },
+        "mai-code-2-flash":     { "name": "MAI Code 2 Flash" }
       }
     }
   }
@@ -158,8 +170,8 @@ Notes:
 - Replace `apiKey` with the value of `LITELLM_MASTER_KEY` from your `.env` (default `sk-1234`).
 - `baseURL` must include the `/v1` suffix; LiteLLM exposes OpenAI-compatible routes under that prefix.
 - Restart OpenCode (or run `/connect` again) after editing, then pick a model with `/models`.
-- `gpt-5.6-luna/sol/terra`, `grok-4.6`, and `mai-code-1.1-flash` are Responses-API-only on Copilot; the AI SDK must dispatch them via `/v1/responses`, which this proxy's `model_info.mode: responses` setting handles server-side.
-- Reasoning models (`claude-opus-5`, `gemini-3.7-flash`, the `gpt-5.6` trio) burn part of their token budget on internal thinking before the visible answer — configure a generous `max_tokens`/`max_output_tokens` (a few hundred at minimum) or you'll get an empty reply.
+- `gpt-6.2-astra/sol`, `gpt-6.1-terra`, `gpt-6-luna`, `grok-4.7`, and `mai-code-2` / `mai-code-2-flash` use the Responses API; the AI SDK dispatches them via `/v1/responses`, which this proxy's `model_info.mode: responses` setting handles server-side.
+- Reasoning models (`claude-*-5.5`, `claude-fable-5.2`, `gemini-4-*`, `gemini-3.8-flash`, `gpt-6.x`) burn part of their token budget on internal thinking before the visible answer — configure a generous `max_tokens`/`max_output_tokens` (a few hundred at minimum) or you'll get an empty reply.
 - If you hit `Invalid 'tools': array too long. Expected maximum length 128` from MCP-heavy setups, use one of the Responses-API models above — the `/responses` endpoint accepts far more tools than the 128-tool cap on `/chat/completions`.
 
 ## Configuration

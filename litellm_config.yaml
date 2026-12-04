@@ -1,119 +1,203 @@
 model_list:
   # --- Anthropic (via GitHub Copilot) — latest per line ---
-  - model_name: claude-opus-5
+  # No extra_headers: LiteLLM injects the full Copilot header set
+  # (copilot-integration-id, editor-version, openai-intent, ...) automatically
+  # for /chat/completions, /responses, and /v1/messages.
+  - model_name: claude-opus-5.5
     litellm_params:
-      model: github_copilot/claude-opus-5
-      extra_headers:
-        editor-version: "vscode/1.85.1"
-        Copilot-Integration-Id: "vscode-chat"
+      model: github_copilot/claude-opus-5.5
     model_info:
       mode: chat
       supports_function_calling: true
       supports_vision: true
+      # pinned to Copilot /models limits
+      max_input_tokens: 200000
+      max_output_tokens: 128000
 
-  - model_name: claude-sonnet-5
+  - model_name: claude-sonnet-5.5
     litellm_params:
-      model: github_copilot/claude-sonnet-5
-      extra_headers:
-        editor-version: "vscode/1.85.1"
-        Copilot-Integration-Id: "vscode-chat"
+      model: github_copilot/claude-sonnet-5.5
     model_info:
       mode: chat
       supports_function_calling: true
       supports_vision: true
+      # pinned to Copilot /models limits
+      max_input_tokens: 200000
+      max_output_tokens: 128000
 
-  - model_name: claude-haiku-4.5
+  - model_name: claude-haiku-5.5
     litellm_params:
-      model: github_copilot/claude-haiku-4.5
-      extra_headers:
-        editor-version: "vscode/1.85.1"
-        Copilot-Integration-Id: "vscode-chat"
+      model: github_copilot/claude-haiku-5.5
     model_info:
       mode: chat
       supports_function_calling: true
       supports_vision: true
+      # pinned to Copilot /models limits
+      max_input_tokens: 100000
+      max_output_tokens: 100000
 
-  - model_name: claude-fable-5
+  - model_name: claude-fable-5.2
     litellm_params:
-      model: github_copilot/claude-fable-5
-      extra_headers:
-        editor-version: "vscode/1.85.1"
-        Copilot-Integration-Id: "vscode-chat"
+      model: github_copilot/claude-fable-5.2
     model_info:
       mode: chat
       supports_function_calling: true
       supports_vision: true
+      # pinned to Copilot /models limits
+      max_input_tokens: 1000000
+      max_output_tokens: 128000
 
   # --- OpenAI (via GitHub Copilot) — latest per line ---
-  # gpt-5.6 generation: Copilot exposes three co-equal flagship variants
-  # (luna/sol/terra); all three are /responses-only, no /chat/completions.
+  # All GPT-6.x variants are /responses-only, no /chat/completions.
   # No extra_headers: LiteLLM injects the full Copilot Responses header set
   # (copilot-integration-id, openai-intent, x-github-api-version, ...) by default.
-  - model_name: gpt-5.6-luna
+  - model_name: gpt-6.2-astra
     litellm_params:
-      model: github_copilot/gpt-5.6-luna
+      model: github_copilot/gpt-6.2-astra
     model_info:
       mode: responses
       supports_function_calling: true
       supports_vision: true
+      # pinned to Copilot /models limits (400K ctx / 272K prompt / 128K out)
+      max_input_tokens: 272000
+      max_output_tokens: 128000
 
-  - model_name: gpt-5.6-sol
+  - model_name: gpt-6.2-sol
     litellm_params:
-      model: github_copilot/gpt-5.6-sol
+      model: github_copilot/gpt-6.2-sol
     model_info:
       mode: responses
       supports_function_calling: true
       supports_vision: true
+      # pinned to Copilot /models limits (400K ctx / 272K prompt / 128K out)
+      max_input_tokens: 272000
+      max_output_tokens: 128000
 
-  - model_name: gpt-5.6-terra
+  - model_name: gpt-6.1-terra
     litellm_params:
-      model: github_copilot/gpt-5.6-terra
+      model: github_copilot/gpt-6.1-terra
     model_info:
       mode: responses
       supports_function_calling: true
       supports_vision: true
+      # pinned to Copilot /models limits (400K ctx / 272K prompt / 128K out)
+      max_input_tokens: 272000
+      max_output_tokens: 128000
+
+  - model_name: gpt-6-luna
+    litellm_params:
+      model: github_copilot/gpt-6-luna
+    model_info:
+      mode: responses
+      supports_function_calling: true
+      supports_vision: true
+      # pinned to Copilot /models limits (400K ctx / 272K prompt / 128K out)
+      max_input_tokens: 272000
+      max_output_tokens: 128000
 
   # --- Google (via GitHub Copilot) — latest per line ---
-  - model_name: gemini-3.7-flash
+  - model_name: gemini-4-hydrogen
     litellm_params:
-      model: github_copilot/gemini-3.7-flash
-      extra_headers:
-        editor-version: "vscode/1.85.1"
-        Copilot-Integration-Id: "vscode-chat"
+      model: github_copilot/gemini-4-hydrogen
     model_info:
       mode: chat
       supports_function_calling: true
       supports_vision: true
+      # pinned to Copilot /models limits (1M ctx / 983K prompt / 65K out)
+      max_input_tokens: 983040
+      max_output_tokens: 65536
+
+  - model_name: gemini-4-argon
+    litellm_params:
+      model: github_copilot/gemini-4-argon
+    model_info:
+      mode: chat
+      supports_function_calling: true
+      supports_vision: true
+      # pinned to Copilot /models limits
+      max_input_tokens: 200000
+      max_output_tokens: 65536
+
+  - model_name: gemini-4-carbon
+    litellm_params:
+      model: github_copilot/gemini-4-carbon
+    model_info:
+      mode: chat
+      supports_function_calling: true
+      supports_vision: true
+      # pinned to Copilot /models limits
+      max_input_tokens: 200000
+      max_output_tokens: 64000
+
+  - model_name: gemini-4-neon
+    litellm_params:
+      model: github_copilot/gemini-4-neon
+    model_info:
+      mode: chat
+      supports_function_calling: true
+      supports_vision: true
+      # pinned to Copilot /models limits
+      max_input_tokens: 200000
+      max_output_tokens: 65536
+
+  - model_name: gemini-3.8-flash
+    litellm_params:
+      model: github_copilot/gemini-3.8-flash
+    model_info:
+      mode: chat
+      supports_function_calling: true
+      supports_vision: true
+      # pinned to Copilot /models limits
+      max_input_tokens: 200000
+      max_output_tokens: 65536
 
   # --- xAI (via GitHub Copilot) — latest ---
-  - model_name: grok-4.6
+  - model_name: grok-4.7
     litellm_params:
-      model: github_copilot/grok-4.6
+      model: github_copilot/grok-4.7
     model_info:
       mode: responses
       supports_function_calling: true
       supports_vision: true
+      # pinned to Copilot /models limits (328K ctx / 200K prompt / 128K out)
+      max_input_tokens: 200000
+      max_output_tokens: 128000
 
   # --- Moonshot AI (via GitHub Copilot) — latest ---
   - model_name: kimi-k3
     litellm_params:
       model: github_copilot/kimi-k3
-      extra_headers:
-        editor-version: "vscode/1.85.1"
-        Copilot-Integration-Id: "vscode-chat"
     model_info:
       mode: chat
       supports_function_calling: true
       supports_vision: true
+      # Kimi K3 is in Copilot's 1M extended-context tier; Moonshot benchmark
+      # guidance caps max_tokens at 128k
+      max_input_tokens: 1000000
+      max_output_tokens: 128000
 
-  # --- Microsoft (via GitHub Copilot) — latest ---
-  - model_name: mai-code-1.1-flash
+  # --- Microsoft (via GitHub Copilot) — latest per line ---
+  - model_name: mai-code-2
     litellm_params:
-      model: github_copilot/mai-code-1.1-flash
+      model: github_copilot/mai-code-2
     model_info:
       mode: responses
       supports_function_calling: true
       supports_vision: true
+      # pinned to Copilot /models limits (1.05M ctx / 922K prompt / 128K out)
+      max_input_tokens: 922000
+      max_output_tokens: 128000
+
+  - model_name: mai-code-2-flash
+    litellm_params:
+      model: github_copilot/mai-code-2-flash
+    model_info:
+      mode: responses
+      supports_function_calling: true
+      supports_vision: true
+      # pinned to Copilot /models limits (1.05M ctx / 922K prompt / 128K out)
+      max_input_tokens: 922000
+      max_output_tokens: 128000
 
   # --- Azure OpenAI (Entra ID auth) - disabled by default ---
   # - model_name: azure-gpt-5-mini
@@ -166,7 +250,7 @@ router_settings:
 litellm_settings:
   # Silently drop request params a model doesn't support (e.g. reasoning_effort
   # on gemini/grok/kimi/mai-code) instead of failing the call with a 400
-  # UnsupportedParamsError. Models that DO support it (gpt-5.6 trio) are
+  # UnsupportedParamsError. Models that DO support it (gpt-6.x) are
   # unaffected; models where it's a no-op (claude-*) still accept it as before.
   drop_params: true
 

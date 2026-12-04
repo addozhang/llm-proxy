@@ -38,7 +38,8 @@ services:
         condition: service_healthy
     restart: unless-stopped
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:4000/health/liveliness"]
+      # newer litellm images ship without curl; python3 is always present
+      test: ["CMD", "python3", "-c", "import urllib.request as u; u.urlopen('http://localhost:4000/health/liveliness').read()"]
       interval: 30s
       timeout: 10s
       retries: 3
